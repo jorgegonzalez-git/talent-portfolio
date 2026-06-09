@@ -1,0 +1,18 @@
+{
+  "name": "neon-stock-detail",
+  "version": "1.0.0",
+  "description": "Aplicacion web responsiva para detalle de acciones, busqueda y portafolio personal.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "stocks",
+    "portfolio",
+    "railway",
+    "finance"
+  ],
+  "author": "",
+  "license": "MIT"
+}

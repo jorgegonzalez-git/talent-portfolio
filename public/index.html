@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Detalle responsivo de acciones con grafico, noticias, metricas clave y portafolio personal.">
+    <title>NOVA Markets | Detalle de Accion</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Inicio NOVA Markets">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span class="brand-name">NOVA</span>
+        </a>
+
+        <form class="search" id="ticker-search" role="search">
+          <label class="sr-only" for="search-input">Buscar empresa o ticker</label>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search-input" name="query" type="search" autocomplete="off" placeholder="Buscar empresa o ticker: AAPL, TSLA, MSFT">
+          <div class="suggestions" id="suggestions" aria-label="Sugerencias de busqueda"></div>
+        </form>
+
+        <button class="portfolio-link" id="open-portfolio" type="button">
+          <span>Portafolio</span>
+          <strong id="portfolio-count">0</strong>
+        </button>
+      </header>
+
+      <main class="dashboard">
+        <section class="hero-panel stock-hero" aria-labelledby="stock-title">
+          <div class="stock-copy">
+            <p class="eyebrow">NASDAQ · Tecnologia</p>
+            <div>
+              <h1 id="stock-title">Apple Inc.</h1>
+              <p class="ticker-pill" id="stock-ticker">AAPL</p>
+            </div>
+          </div>
+
+          <div class="price-stack" aria-label="Precio actual">
+            <span class="price" id="stock-price">$196.45</span>
+            <span class="change positive" id="stock-change">+1.24% hoy</span>
+          </div>
+
+          <button class="primary-action" id="add-portfolio" type="button">Añadir al portafolio</button>
+        </section>
+
+        <section class="chart-panel panel" aria-labelledby="chart-title">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Precio de mercado</p>
+              <h2 id="chart-title">Movimiento en tiempo real</h2>
+            </div>
+            <div class="range-selector" role="group" aria-label="Rango temporal">
+              <button class="range-button is-active" type="button" data-range="1H">1H</button>
+              <button class="range-button" type="button" data-range="4H">4H</button>
+              <button class="range-button" type="button" data-range="1D">1D</button>
+              <button class="range-button" type="button" data-range="1S">1S</button>
+            </div>
+          </div>
+
+          <div class="chart-stage">
+            <canvas id="price-chart" width="1200" height="560" aria-label="Grafico de precios"></canvas>
+            <div class="chart-readout">
+              <span id="range-label">1H</span>
+              <strong id="range-performance">+0.42%</strong>
+            </div>
+          </div>
+        </section>
+
+        <aside class="metrics-panel panel" aria-labelledby="metrics-title">
+          <div class="panel-header compact">
+            <div>
+              <p class="eyebrow">Fundamentales</p>
+              <h2 id="metrics-title">Metricas clave</h2>
+            </div>
+          </div>
+          <div class="metrics-grid" id="metrics-grid"></div>
+        </aside>
+
+        <section class="news-panel panel" aria-labelledby="news-title">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Mercado y compania</p>
+              <h2 id="news-title">Noticias recientes</h2>
+            </div>
+            <button class="ghost-action" id="refresh-news" type="button">Actualizar</button>
+          </div>
+          <div class="news-grid" id="news-grid"></div>
+        </section>
+
+        <section class="watchlist-panel panel" aria-labelledby="watchlist-title">
+          <div class="panel-header compact">
+            <div>
+              <p class="eyebrow">Comparables</p>
+              <h2 id="watchlist-title">Radar</h2>
+            </div>
+          </div>
+          <div class="watchlist" id="watchlist"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="portfolio-modal" id="portfolio-modal">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Lista personal</p>
+          <h2>Portafolio</h2>
+        </div>
+        <button class="icon-button" id="close-portfolio" type="button" aria-label="Cerrar portafolio">×</button>
+      </div>
+      <div class="portfolio-list" id="portfolio-list"></div>
+    </dialog>
+
+    <script src="/scripts/app.js"></script>
+  </body>
+</html>
